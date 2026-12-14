@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+paper/*.aux
+paper/*.pdf
+paper/*.log
+paper/*.out
+paper/*.bcf
+paper/*.blg
+paper/*.bbl
+paper/*.run.xml
+paper/*.fls
+paper/*.fdb_latexmk

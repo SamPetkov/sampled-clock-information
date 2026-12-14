@@ -1,0 +1,36 @@
+\section{Relative agreement and the sharp sampling window}\label{sec:window}
+The stationary particle representation permits control of the observed score
+at intensities where additive convergence does not determine relative error.
+
+\begin{theorem}[Relative crossover and sharp window]\label{thm:relative}
+Let $R_\Omega$ and $F$ be as in \eqref{eq:R} and \eqref{eq:F}, and
+put $t_0=(\log2)/2$. For every integer $\Omega\ge16$ and real
+$1\le L\le t_0\Omega$,
+\begin{equation}\label{eq:relativewindow}
+ \sup_{1\le\lambda\le L}
+ \left|\frac{R_\Omega(\lambda)}{F(\lambda)}-1\right|
+ \le\frac{9L}{\Omega}
+       +2000\Omega^{-1/6}\log(e\Omega)^{1/3}.
+\end{equation}
+For every deterministic sequence $L_\Omega\ge1$,
+\begin{equation}\label{eq:relativeiff}
+ \sup_{1\le\lambda\le L_\Omega}
+ \left|\frac{R_\Omega(\lambda)}{F(\lambda)}-1\right|\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ L_\Omega/\Omega\longrightarrow0.
+\end{equation}
+More precisely, for fixed $0<t\le t_0$, writing
+$p=(1-e^{-2t})/2$,
+\begin{equation}\label{eq:relativeboundary}
+ \frac{R_\Omega(\Omega t)}{F(\Omega t)}
+ \longrightarrow
+ \left(\frac{2t}{\sinh(2t)}\right)^2
+ \bigl((1-p)^2+p^2\bigr)<1.
+\end{equation}
+\end{theorem}
+
+
+The proof of Theorem~\ref{thm:relative} is in
+Appendix~\ref{app:population-proofs}. It joins the compact-intensity
+coupling to Corollary~\ref{cor:finite-poisson-comparison}; it does not use a
+local limit theorem.

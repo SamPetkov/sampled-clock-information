@@ -1,0 +1,73 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=8]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\small}
+\hypersetup{hidelinks,pdftitle={Finite-resolution information about a common clock: alias depth, holding-time loss and the sampled Ehrenfest chain},pdfauthor={Samuil Petkov}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\row}{row}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\FI}{\mathcal I}
+\newcommand{\R}{\mathbb R}
+\title{Finite-resolution information about a common clock:\\alias depth, holding-time loss,\\and the sampled Ehrenfest chain}
+\author{Samuil Petkov\\
+Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France}
+\date{30 September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how much Fisher information about a common rate multiplier survives when a reaction system is observed only at discrete times. For a finite known mark law, the first loss at short sampling times is governed by an alias depth $h$, the smallest length mismatch among reaction-count fibres: the unrecovered fraction of reaction-count information is $1-F_p(\lambda)=C_p\lambda^{h-1}+O(\lambda^h)$ with an explicit alias coefficient $C_p$. For a fixed irreducible finite generator, holding times add a separate loss: the missing log-clock information is $A_2t^2+O(t^3)$, or $(A_3+H)t^3+O(t^4)$ when $A_2=0$. As a worked example we treat the stationary symmetric Ehrenfest chain of known size $\Omega$ observed at its endpoints, with sampling time $t$ and $\lambda=\Omega t$. For every population and every finite positive $t$, the exact endpoint information lies between an explicit quadratic lower bound and its matched Gaussian benchmark, $B_n\le R_n<g(t)/\lambda$, with relative width at most $1/(2\lambda)$ measured from $B_n$. The symmetric compound-Poisson benchmark is uniformly relatively accurate on $1\le\lambda\le L_\Omega$ if and only if $L_\Omega=o(\Omega)$. A formula-level comparison with the binomial AR(1) literature (Cui--Lund; Wei{\ss}--Kim) has not been completed.
+\end{abstract}
+\noindent\textbf{Mathematics Subject Classification (2020).} Primary 62M05; Secondary 60J27, 62B10.
+
+\noindent\textbf{Keywords.} Fisher information; missing information; discrete-time sampling; alias depth; holding times; Ehrenfest chain; compound-Poisson approximation.
+
+\input{sec_intro}
+\input{sec_alias}
+\input{sec_holding}
+\input{sec_ehr_protocol}
+\input{sec_cp}
+\input{sec_fp_intro}
+\input{finite_population_certificate}
+\input{finite_gaussian_main}
+\input{finite_population_residual}
+\input{sec_rel}
+\input{sec_scope}
+
+\section*{AI assistance disclosure}
+OpenAI GPT-5.6 Sol, accessed through ChatGPT and Codex, was used to develop
+and audit the proofs and symbolic computations, and for drafting. Anthropic
+Claude Opus 5.5, used through Claude Code, was used to condense and edit the
+paper, verify the Gram-determinant algebra symbolically, and derive
+Corollary~\ref{cor:alias-rw} and Remark~\ref{rem:birth-death}. The author
+reviewed and takes responsibility for every statement and proof. AI systems
+are not authors of this work, and the work has not been peer reviewed.
+
+\printbibliography
+\appendix
+\input{alias_cycle_details}
+\input{fixed_generator_details}
+\input{population_comparison_proofs}
+\input{finite_certificate_proofs}
+\input{finite_residual_proof}
+\input{finite_gaussian_proof}
+\end{document}

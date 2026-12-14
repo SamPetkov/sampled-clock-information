@@ -1,0 +1,29 @@
+\section{Proof of the alias-depth expansion}\label{app:alias-details}
+Take the finite nonzero mark model of Theorem~\ref{thm:alias}.
+\begin{proof}
+The joint mass of $(D,K)=(d,k)$ is $e^{-\lambda}b_{d,k}\lambda^k$.
+For nonnegative weights $w_k$, their unnormalized conditional variance is
+\begin{equation}\label{eq:pairwise}
+ \sum_k k^2w_k-\frac{(\sum_k kw_k)^2}{\sum_k w_k}
+ =\frac{\sum_{k<l}(k-l)^2w_kw_l}{\sum_k w_k}.
+\end{equation}
+First restrict the experiment to $K\le h$, without renormalizing its mass.
+By the definition of $h$, every nontrivial fibre in this restriction has just
+two lengths, $m_d<h$ and $h$. Its contribution to missing information is
+\[
+ e^{-\lambda}\frac{(h-m_d)^2b_{d,m_d}b_{d,h}
+                         \lambda^{m_d+h}}
+                         {b_{d,m_d}\lambda^{m_d}+b_{d,h}\lambda^h}
+ =(h-m_d)^2b_{d,h}\lambda^h+O_p(\lambda^{h+1}).
+\]
+There are finitely many such fibres. Adding the omitted mass can only
+increase the minimum squared prediction risk. Conversely, use the truncated
+conditional mean, which lies in $[0,h]$, on supported fibres, and use zero
+elsewhere. The additional risk is at most
+\[
+ \E[(K+h)^2\one_{\{K>h\}}]=O(\lambda^{h+1}).
+\]
+This proves the missing-information expansion and its remainder. Divide by
+$\lambda$. Nonzero marks exclude an alias of lengths zero and one. If no
+unequal lengths occur, $K$ is determined by $D$.
+\end{proof}

@@ -1,0 +1,120 @@
+\section{Reaction-count aliases determine the first loss term}\label{sec:alias}
+Let $\nu_1,\ldots,\nu_r\in\mathbb Z^d\setminus\{0\}$ be a finite mark set,
+with $p_i>0$, $\sum_i p_i=1$. Repeated marks are allowed. Write $S$ for the
+matrix with these columns and let
+\begin{equation}\label{eq:frozen}
+ Z_i\stackrel{\rm ind}{\sim}\Pois(\lambda p_i),\quad
+ K=\sum_i Z_i,\quad D=SZ,\quad
+ F_p(\lambda)=1-\lambda^{-1}\E\Var(K\mid D).
+\end{equation}
+This is the frozen-intensity experiment; it is not automatically the exact
+one-bin experiment of a state-dependent network.
+
+\begin{definition}[Unequal-length alias depth]
+For $d\in\mathbb Z^d$ and $k\ge0$ put
+\begin{equation}\label{eq:bk}
+ b_{d,k}=\sum_{\substack{z\in\NN^r:\,Sz=d,\,|z|=k}}
+                 \prod_{i=1}^r\frac{p_i^{z_i}}{z_i!}.
+\end{equation}
+If the fibre over $d$ supports at least two distinct lengths, denote its
+smallest and next smallest lengths by $m_d$ and $k_d$. Let
+$h=\min_d k_d$, or $h=\infty$ if no such fibre exists.
+\end{definition}
+Equivalently, $h$ is the smallest value of
+$\max\{|z|,|z'|\}$ for $Sz=Sz'$ and $|z|\ne|z'|$.
+$\NN$ denotes the nonnegative integers. Same-length aliases do not hide the total reaction count and hence do not
+lose information about its common intensity.
+
+\begin{theorem}[Alias-depth expansion]\label{thm:alias}
+Let $F_p$ be the retained fraction of the frozen experiment
+\eqref{eq:frozen}, and let $h$, $b_{d,k}$, $m_d$, $k_d$ be as in the
+preceding definition. If $h<\infty$, then $h\ge2$ and
+\begin{equation}\label{eq:alias}
+ 1-F_p(\lambda)=C_p\lambda^{h-1}+O_p(\lambda^h),
+ \qquad
+ C_p=\sum_{d:\,k_d=h}(h-m_d)^2b_{d,h}>0.
+\end{equation}
+If $h=\infty$, then $F_p(\lambda)=1$ for every $\lambda>0$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:alias} is in Appendix~\ref{app:alias-details}.
+
+The coefficient has a random-walk form. Let $\xi_1,\xi_2,\ldots$ be
+independent with $\PP(\xi_\ell=\nu)=\sum_{i:\,\nu_i=\nu}p_i$, put
+$\zeta_k=\xi_1+\cdots+\xi_k$ ($\zeta_0=0$), and let
+$\mathcal Z_k=\{d:\PP(\zeta_k=d)>0\}$.
+
+\begin{corollary}[Random-walk form of the alias coefficient]\label{cor:alias-rw}
+If $h<\infty$, then
+\begin{equation}\label{eq:alias-rw}
+ C_p=\frac1{h!}\sum_{m=0}^{h-1}(h-m)^2\,\PP(\zeta_h\in\mathcal Z_m).
+\end{equation}
+For every finite nonzero mark law,
+$1-F_p(\lambda)=\bigl[2\PP(\zeta_2=0)+\tfrac12\PP(\zeta_2\in\mathcal Z_1)\bigr]\lambda
++O_p(\lambda^2)$, and the bracket vanishes exactly when $h\ge3$.
+In particular:
+\begin{enumerate}
+\item for nearest-neighbour marks $\pm e_j$ in $\mathbb Z^d$ with
+ probabilities $p_j^\pm\ge0$ (marks of probability zero omitted), one has $h=2$ if some $p_j^+p_j^->0$, and then
+ $C_p=4\sum_jp_j^+p_j^-$; otherwise $h=\infty$;
+\item for the simplex marks $e_1,\ldots,e_d,-(e_1+\cdots+e_d)$ in
+ $\mathbb Z^d$, $d\ge1$, with probabilities $p_1,\ldots,p_d,p_0>0$,
+ one has $h=d+1$ and $C_p=(d+1)^2\prod_{i=0}^dp_i$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By the multinomial theorem, $b_{d,k}=\PP(\zeta_k=d)/k!$. For $m<h$, the
+sets $\mathcal Z_m$ are pairwise disjoint, since a common point would be an
+unequal-length alias of maximal length below $h$. If $d\in\mathcal Z_m\cap
+\mathcal Z_h$ with $m<h$, the same argument shows that $m$ is the smallest
+length of the fibre over $d$ and that no length lies strictly between $m$
+and $h$; hence $m_d=m$ and $k_d=h$. Conversely, $k_d=h$ means
+$d\in\mathcal Z_{m_d}\cap\mathcal Z_h$. Summing over $m$ gives
+\eqref{eq:alias-rw}. If $h=2$, only $m=0,1$ occur, giving the bracket.
+If $h\ge3$, both probabilities in the bracket are zero, because a positive
+one would be an alias of lengths $0,2$ or $1,2$, and
+Theorem~\ref{thm:alias} gives $1-F_p=O_p(\lambda^2)$; the case $h=\infty$ is
+trivial.
+For nearest-neighbour marks, every coordinate sum of $\zeta_2$ is even and
+of $\zeta_1$ odd, so $\PP(\zeta_2\in\mathcal Z_1)=0$ and
+$\PP(\zeta_2=0)=2\sum_jp_j^+p_j^-$. If no opposite pair is present, the
+increment determines every count. For the simplex marks, the integer kernel
+of the mark matrix is spanned by $(1,\ldots,1)$, so distinct-length aliases
+differ by a positive multiple of that vector. The smallest maximal length is
+$d+1$, attained only by the return to zero from the empty word, with
+$\PP(\zeta_{d+1}=0)=(d+1)!\prod_ip_i$.
+\end{proof}
+For the two laws of Section~\ref{sec:gaussian-counterexample} below,
+\eqref{eq:alias-rw} reproduces $C_A=9\cdot\frac16\cdot\frac29=\frac13$ and
+$C_B=\frac12\bigl(4\cdot\frac16+\frac13\bigr)=\frac12$.
+
+
+\begin{remark}[A graph version]
+The same proof applies to every finite, constant-escape-rate chain
+$q_\theta=\theta a(P-I)$ with $P_{ii}=0$, started in a positive stationary law.
+Replace $b_{d,k}$ by $\pi_i(P^k)_{ij}/k!$ and observe $(i,j)$.
+The alias depth is then the first pair of different-length directed walks
+with the same starting and ending states. Artificial self-transitions from
+uniformization must not be counted as observed reactions.
+\end{remark}
+
+\subsection{Identical Gaussian moments do not fix the exponent}\label{sec:gaussian-counterexample}
+Consider the two frozen mark laws
+\begin{align*}
+ A &: (1,0),\ (0,1),\ (-1,-1), &&p=1/3,\\
+ B &: \pm(1,0),\ \pm(0,1),\ \pm(-1,-1), &&p=1/6.
+\end{align*}
+Both have zero mean and second-moment matrix
+$C=\frac13\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$.
+Their Gaussian increment experiments are therefore identical:
+$D_G\sim N(0,\lambda C)$. In law $A$, the first unequal-length alias is the
+three-jump return to zero; $b_{0,3}=1/27$. For law $B$, the two-jump return
+has $b_{0,2}=1/12$ and each of its six marks also has a two-jump
+representation with $b_{d,2}=1/36$. Theorem~\ref{thm:alias} yields
+\begin{equation}\label{eq:GaussianCounterexample}
+ 1-F_A(\lambda)=\tfrac13\lambda^2+O(\lambda^3),\qquad
+ 1-F_B(\lambda)=\tfrac12\lambda+O(\lambda^2).
+\end{equation}
+This is a counterexample at the fixed-intensity level, not a claim that two
+complete state-dependent networks have the same drift Jacobian.
+
