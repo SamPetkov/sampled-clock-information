@@ -2,6 +2,20 @@
 
 A reaction system can make several jumps between two observations. If two paths reach the same endpoint after different numbers of jumps, the endpoint hides information about the common rate. The paper relates the first such ambiguity to the leading loss of Fisher information. It also studies the additional loss from unequal holding times and the information in sampled counts of an Ehrenfest chain.
 
+<!-- mathematical-illustration -->
+## If a switch reads OFF twice, how likely is it that nothing happened?
+
+Suppose a switch flips at random, once per second on average. You see OFF both times you look. With a gap of 0.7 seconds, there’s about an 80% chance it stayed put. At 3.5 seconds, that chance drops to just 6%. Both observations fit any even number of flips.
+
+If you’re trying to learn the flip rate, those missing counts matter. Petkov shows how the shortest ambiguity between different jump counts determines the leading loss of Fisher information in a model with known jump types. In more general finite chains, time spent in each state can carry extra information. The paper also bounds how much survives when you sample only the number of switches that are ON.
+
+![As the gap between OFF readings grows, the probability of zero flips falls and histories with two, four or more flips become more likely.](docs/intuition/motion.gif)
+
+For a single switch in the symmetric Ehrenfest model, the paths illustrate possible jump times and the bars give the conditional probabilities of the flip counts rounded for display.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Preprint
 
 [Samuil Petkov](https://orcid.org/0009-0009-9889-253X), École normale supérieure, Université PSL, Paris, France. [*Finite-resolution information about a common clock: alias depth, holding-time loss, and the sampled Ehrenfest chain*](https://hexagonmath.org/abs/2611.00663v1). Hexagon 2611.00663v1, 19 November 2026. [PDF](https://hexagonmath.org/pdf/2611.00663v1) · [LaTeX](paper/main.tex)
