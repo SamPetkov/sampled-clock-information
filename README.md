@@ -1,5 +1,7 @@
 # What discrete samples reveal about a common clock
 
+[Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 66 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
+
 A reaction system can make several jumps between two observations. If two paths reach the same endpoint after different numbers of jumps, the endpoint hides information about the common rate. The paper relates the first such ambiguity to the leading loss of Fisher information. It also studies the additional loss from unequal holding times and the information in sampled counts of an Ehrenfest chain.
 
 <!-- mathematical-illustration -->
@@ -50,7 +52,7 @@ python -m pip install -r requirements.txt
 python -B run_checks.py
 ~~~
 
-[The numerical library](src/information.py) implements the finite-population and compound-Poisson formulas. [Additional routines](src/refinements.py) compute finite-generator coefficients and explore rare reversals. The [39 regression tests](tests/) include those additional examples. Some use floating-point arithmetic without interval error control. The finite examples do not prove the general expansion or uniform sampling window. This repository contains no Lean formalization.
+[The numerical library](src/information.py) implements the finite-population and compound-Poisson formulas. [Additional routines](src/refinements.py) compute finite-generator coefficients and explore rare reversals. The [39 regression tests](tests/) include those additional examples. Some use floating-point arithmetic without interval error control. The finite examples do not prove the general expansion or uniform sampling window.
 
 ## Source and reuse
 
